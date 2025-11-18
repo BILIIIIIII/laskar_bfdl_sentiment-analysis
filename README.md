@@ -5,15 +5,19 @@ Pipeline analisis sentimen untuk ulasan aplikasi Google Play. Notebook pertama m
 ## 1. Identifikasi Proyek
 
 ### Judul Proyek
+
 Pipeline Analisis Sentimen Ulasan Aplikasi Google Play.
 
 ### Deskripsi Singkat
+
 Mengotomatiskan pengambilan lebih dari 5.000 ulasan aplikasi, melakukan pembersihan bahasa Indonesia serta Inggris, memberi label sentimen menggunakan skor polaritas heuristik, dan melatih model deep learning untuk memprediksi sentimen ulasan baru.
 
 ### Pengantar
+
 Repositori ini memecahkan kebutuhan monitoring opini pengguna dengan pendekatan batch. Seluruh alur dapat dijalankan ulang sehingga cocok untuk eksperimen model lanjutan maupun re-scrape berkala.
 
 ### Fitur Utama
+
 - Scraping Google Play (`BFDL_scraping_Sentiment_Analysis.ipynb`) menggunakan `google-play-scraper` untuk menarik ulasan terbaru sebuah APP_ID (contoh: TikTok `com.ss.android.ugc.trill`).
 - Preprocessing dasar di notebook scraping: membersihkan teks, menghitung polaritas sederhana, lalu menulis dataset mentah (`data/raw_reviews.csv`) dan dataset berlabel (`data/labeled_reviews_for_model.csv`).
 - Pembersihan NLP lanjutan (`BFDL_training_model_Sentiment_Analysis.ipynb`): stopword removal, stemming, lemmatization, normalisasi slang, penghapusan emoji, emoticon, URL, dan HTML.
@@ -25,10 +29,12 @@ Repositori ini memecahkan kebutuhan monitoring opini pengguna dengan pendekatan 
 ## 2. Gambaran Arsitektur
 
 ### Tinjauan Tingkat Tinggi
+
 Pipeline batch dua tahap yang dihubungkan oleh artefak CSV. Tahap 1 menjalankan scraping dan labeling. Tahap 2 mengkonsumsi dataset berlabel untuk training.
 
 ### Struktur Direktori
-```
+
+```xml
 .
 |-- BFDL_scraping_Sentiment_Analysis.ipynb       # Notebook Tahap 1
 |-- BFDL_training_model_Sentiment_Analysis.ipynb # Notebook Tahap 2
@@ -41,6 +47,7 @@ Pipeline batch dua tahap yang dihubungkan oleh artefak CSV. Tahap 1 menjalankan 
 ```
 
 ### Diagram Alur
+
 ```mermaid
 graph TD
     subgraph Tahap_1_Scraping
@@ -61,17 +68,21 @@ graph TD
 ## 3. Instalasi dan Pengaturan
 
 ### Prasyarat
+
 - Python 3.10+ dan `pip`
 - Jupyter Notebook atau VS Code
 - Dependensi pada `requirements.txt` (utama: `google-play-scraper`, `pandas`, `numpy`, `nltk`, `tensorflow`, `keras`).
 
 ### Langkah Instalasi
+
 1. Clone repo ini dan masuk ke direktori kerja.
 2. Opsional: buat virtual environment `python -m venv .venv` lalu `.venv\\Scripts\\activate` pada Windows.
 3. Pasang paket minimal yang dibutuhkan pipeline inti:
+
    ```bash
    pip install google-play-scraper pandas numpy nltk tensorflow keras scikit-learn tqdm
    ```
+
    Jalankan `pip install -r requirements.txt` hanya bila Anda perlu meniru lingkungan lengkap (mencakup GPU stack dan paket penelitian lain).
 4. Unduh sumber daya NLTK yang diperlukan langsung dari notebook (`stopwords`, `punkt`, `wordnet`, dll).
 
@@ -96,6 +107,7 @@ Catatan: CSV besar dipertahankan agar eksperimen reproducible. Pertimbangkan int
 ---
 
 ## 6. Model dan Evaluasi
+
 - Arsitektur: Embedding -> SpatialDropout1D -> LSTM -> Dense(sigmoid) dengan loss `binary_crossentropy`.
 - Tokenizer: `num_words=20000`, `oov_token="<OOV>"`, padding ke panjang maksimum 200 token.
 - Pembagian data: 80 persen latih, 20 persen validasi/test (dapat diubah di notebook).
@@ -104,6 +116,7 @@ Catatan: CSV besar dipertahankan agar eksperimen reproducible. Pertimbangkan int
 ---
 
 ## 7. Rencana Pengembangan
+
 1. Tambahkan pipeline MLOps (misalnya DVC atau MLflow) untuk mengelola dataset dan model.
 2. Deploy model sebagai API inference ringan dengan FastAPI atau Cloud Run.
 3. Kembangkan evaluasi multi-kelas (positif, netral, negatif) bila dataset mendukung.
