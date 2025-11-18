@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter artifacts
+.ipynb_checkpoints/
+
+# Large model binaries
+*.h5
+*.hdf5
+*.pb
+*.ckpt
+*.savedmodel
+*.tflite
+*.pkl
+*.joblib
+*.onnx
+
+# IDE/system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+*.env
